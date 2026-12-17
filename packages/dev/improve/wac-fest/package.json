@@ -1,0 +1,29 @@
+{
+  "name": "@-/dev.improve.wac-fest",
+  "private": true,
+  "bin": {
+    "_wac-fest": "./_wac-fest.ts"
+  },
+  "type": "module",
+  "imports": {
+    "#actions": "./actions.ts",
+    "#bun-version": "./bun-version.ts",
+    "#config": "./config.ts",
+    "#define-workflow": "./define-workflow.ts",
+    "#find-root": "./find-root.ts",
+    "#generate-workflows": "./generate-workflows.ts",
+    "#orphaned-workflows": "./orphaned-workflows.ts",
+    "#runners": "./runners.ts",
+    "#steps": "./steps.ts",
+    "#wac-fest": "./wac-fest.ts",
+    "#wac-fest-command": "./wac-fest-command.ts"
+  },
+  "exports": {
+    ".": "./+.ts"
+  },
+  "dependencies": {
+    "@-/com.npmjs.citty-universal": "workspace:*",
+    "@github-actions-workflow-ts/cli": "catalog:",
+    "@github-actions-workflow-ts/lib": "catalog:"
+  }
+}

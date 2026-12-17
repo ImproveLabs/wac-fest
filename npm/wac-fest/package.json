@@ -1,0 +1,52 @@
+{
+  "name": "wac-fest",
+  "version": "0.1.0",
+  "description": "A collection of GitHub Actions workflow-as-code utilities for github-actions-workflow-ts: steps, configs and a generator CLI.",
+  "keywords": [
+    "github-actions",
+    "github-actions-workflow-ts",
+    "workflow",
+    "ci",
+    "typescript"
+  ],
+  "homepage": "https://github.com/ImproveLabs/wac-fest#readme",
+  "bugs": "https://github.com/ImproveLabs/wac-fest/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ImproveLabs/wac-fest.git",
+    "directory": "npm/wac-fest"
+  },
+  "bin": {
+    "wac-fest": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vp pack"
+  },
+  "dependencies": {
+    "@github-actions-workflow-ts/cli": "^2.6.1",
+    "@github-actions-workflow-ts/lib": "^2.6.1",
+    "citty-universal": "^0.2.2"
+  },
+  "devDependencies": {
+    "@-/dev.improve.wac-fest": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "-",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "packages/**",
+      "npm/*"
+    ],
+    "catalog": {
+      "@github-actions-workflow-ts/cli": "2.6.1",
+      "@github-actions-workflow-ts/lib": "2.6.1",
+      "@types/bun": "1.4.5",
+      "citty-universal": "0.2.2",
+      "eslint-plugin-flatcap": "0.7.2",
+      "typescript": "6.0.3",
+      "vite-plus": "1.5.0"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "postinstall": "bun ./packages/dev/improve/wac-fest/_wac-fest.ts generate --warn-only"
+  },
+  "devDependencies": {
+    "@-/dev.improve.wac-fest": "workspace:*",
+    "@github-actions-workflow-ts/cli": "catalog:",
+    "@types/bun": "catalog:",
+    "eslint-plugin-flatcap": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "bun@1.4.5"
+}
