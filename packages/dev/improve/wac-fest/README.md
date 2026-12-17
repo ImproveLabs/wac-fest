@@ -8,6 +8,7 @@ repositories share.
 | ----------------------- | --------------------------------------------------------------------------------------------------- |
 | `define-workflow.ts`    | `defineWorkflow`: a workflow written as the object its YAML holds                                    |
 | `steps.ts`              | Step helpers (checkout, Vite+, Bun, Node, Java, artifacts, release guards), plain objects            |
+| `sh.ts`                 | `` sh`...` ``: a `run` script as it reads, raw but for `\${` and `` \` ``, dedented                 |
 | `actions.ts`            | `ACTIONS`: the version every helper pins, in one place                                               |
 | `config.ts`             | `wacConfig`: the shared `wac.config.ts` (DO-NOT-MODIFY header naming the source, no wrapping)       |
 | `runners.ts`            | `switchableRunsOn`: a `runs-on` a repository variable moves to a self-hosted runner                  |

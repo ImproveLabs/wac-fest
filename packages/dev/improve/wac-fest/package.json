@@ -14,6 +14,7 @@
     "#generate-workflows": "./generate-workflows.ts",
     "#orphaned-workflows": "./orphaned-workflows.ts",
     "#runners": "./runners.ts",
+    "#sh": "./sh.ts",
     "#steps": "./steps.ts",
     "#wac-fest": "./wac-fest.ts",
     "#wac-fest-command": "./wac-fest-command.ts"

@@ -63,6 +63,17 @@ into the step: any field replaces the helper's, and `with` and `env` merge key b
   `uploadArtifactStep(name, path)`, `downloadArtifactStep(path, { name? })`, and the guards
   `requireCommitOnBranchStep(branch)`, `requireNpmTrustedPublishingStep()` and `requireGeneratedWorkflowsStep()`.
   `step(base, overrides)` builds your own with the same merging.
+- `` sh`...` ``: a `run` script written as it reads. The text stays raw (`\` continuations, `\n`, regex escapes), only
+  `\${` and `` \` `` are unescaped, and the common indentation is removed:
+
+  ```ts
+  run: sh`
+    mkdir -p staged/\${{ matrix.id }}
+    ./gradlew -PskipChecks \
+      :lib:publish
+  `,
+  ```
+
 - `ACTIONS`: the version of every action the helpers use.
 - `wacConfig`: the shared `wac.config.ts`.
 - `bunVersion(root)`: the Bun version of the root `packageManager`, for `setupBunStep`.

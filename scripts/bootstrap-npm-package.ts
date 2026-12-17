@@ -59,4 +59,4 @@ if (published) {
     fs.rmSync(directory, { recursive: true, force: true });
   }
 }
-npm(["trust", "github", name, "--repo", repository, "--file", workflow, "--allow-publish", "--yes"]);
+npm(["trust", "github", name, "--repo", repository, "--file", workflow, "--env", "npm", "--allow-publish", "--yes"]);

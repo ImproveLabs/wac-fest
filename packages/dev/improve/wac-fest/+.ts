@@ -10,6 +10,7 @@ export {
   type GenerateWorkflowsOptions,
 } from "#generate-workflows";
 export { removeOrphanedWorkflows } from "#orphaned-workflows";
+export { sh } from "#sh";
 export { switchableRunsOn, type SwitchableRunsOnOptions } from "#runners";
 export {
   checkoutStep,

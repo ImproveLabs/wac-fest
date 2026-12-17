@@ -9,6 +9,7 @@ import {
   generateWorkflows,
   removeOrphanedWorkflows,
   setupJavaStep,
+  sh,
   switchableRunsOn,
 } from "@-/dev.improve.wac-fest";
 
@@ -40,6 +41,26 @@ describe("step", () => {
       cache: "gradle",
     });
   });
+});
+
+test("sh keeps the script raw, undoing only the escapes a template literal forces", () => {
+  const target = "aarch64";
+  expect(sh`
+    mkdir -p staged/\${{ matrix.id }}
+    ./gradlew -Pa \
+      :b:publish
+
+    printf 'x\n' | grep -E '\.so$' # \`quoted\` \${HOME} ${target}
+  `).toBe(
+    [
+      "mkdir -p staged/${{ matrix.id }}",
+      "./gradlew -Pa \\",
+      "  :b:publish",
+      "",
+      "printf 'x\\n' | grep -E '\\.so$' # `quoted` ${HOME} aarch64",
+      "",
+    ].join("\n"),
+  );
 });
 
 test("switchableRunsOn switches on a repository variable", () => {
