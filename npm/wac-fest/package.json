@@ -18,7 +18,7 @@
     "directory": "npm/wac-fest"
   },
   "bin": {
-    "wac-fest": "./dist/cli.mjs"
+    "wac-fest": "dist/cli.mjs"
   },
   "files": [
     "dist"
